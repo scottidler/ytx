@@ -110,7 +110,9 @@ fn download_audio(video_id: &str) -> Result<PathBuf> {
 
     match status {
         Ok(s) if s.success() => {}
-        Ok(s) => bail!("yt-dlp exited with status {s}"),
+        Ok(s) => {
+            bail!("yt-dlp exited with status {s}");
+        }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
             bail!(
                 "yt-dlp not found. Install it to enable Whisper fallback:\n  \
@@ -118,7 +120,9 @@ fn download_audio(video_id: &str) -> Result<PathBuf> {
                  or: brew install yt-dlp"
             );
         }
-        Err(e) => bail!("failed to run yt-dlp: {e}"),
+        Err(e) => {
+            bail!("failed to run yt-dlp: {e}");
+        }
     }
 
     if !output_path.exists() {

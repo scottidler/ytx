@@ -191,7 +191,9 @@ fn parse_caption_xml(xml: &str) -> Result<Vec<Segment>> {
                 }
             }
             Ok(Event::Eof) => break,
-            Err(e) => bail!("error parsing caption XML: {e}"),
+            Err(e) => {
+                bail!("error parsing caption XML: {e}");
+            }
             _ => {}
         }
     }
