@@ -12,7 +12,7 @@ pub enum OutputFormat {
 #[command(
     name = "ytx",
     about = "YouTube transcript extractor",
-    version = env!("GIT_DESCRIBE"),
+    version = env!("BUILD_VERSION"),
 )]
 pub struct Cli {
     /// YouTube video URL or video ID (reads from stdin if omitted)
